@@ -9,6 +9,10 @@ export function ProductoForm() {
     const [categoria, setCategoria] = useState("");
     const [precio, setPrecio] = useState("");
     const [stock, setStock] = useState("");
+
+    const [proveedorNombre, setProveedorNombre] = useState("");
+    const [proveedorCiudad, setProveedorCiudad] = useState("");
+
     const [error, setError] = useState("");
     const [mensajeExito, setMensajeExito] = useState("");
     const [guardando, setGuardando] = useState(false);
@@ -22,6 +26,9 @@ export function ProductoForm() {
         const categoriaLimpia = categoria.trim();
         const precioNumero = Number(precio);
         const stockNumero = Number(stock);
+
+        const provNombreLimpio = proveedorNombre.trim();
+        const provCiudadLimpia = proveedorCiudad.trim();
 
         if (!nombreLimpio) {
             setError("El nombre del producto es obligatorio.");
@@ -43,12 +50,25 @@ export function ProductoForm() {
             return;
         }
 
+        if ((provNombreLimpio && !provCiudadLimpia) || (!provNombreLimpio && provCiudadLimpia)) {
+            setError("Completa tanto el nombre como la ciudad del proveedor, o deja ambos vacíos.");
+            return;
+        }
+
+
         const nuevoProducto: ProductoNuevo = {
             nombre: nombreLimpio,
             categoria: categoriaLimpia,
             precio: precioNumero,
             stock: stockNumero,
         };
+
+        if (provNombreLimpio && provCiudadLimpia) {
+            nuevoProducto.proveedor = {
+                nombre: provNombreLimpio,
+                ciudad: provCiudadLimpia,
+            };
+        }
 
         try {
             setGuardando(true);
@@ -61,6 +81,10 @@ export function ProductoForm() {
             setCategoria("");
             setPrecio("");
             setStock("");
+
+            setProveedorNombre("");
+            setProveedorCiudad("");
+
         } catch {
             setError("Error al registrar el producto en Firestore.");
         } finally {
@@ -112,6 +136,29 @@ export function ProductoForm() {
                     onChange={(e) => setStock(e.target.value)}
                 />
             </div>
+
+            <fieldset>
+
+                <div>
+                    <label htmlFor="proveedorNombre">Nombre proveedor</label>
+                    <input
+                        id="proveedorNombre"
+                        type="text"
+                        value={proveedorNombre}
+                        onChange={(e) => setProveedorNombre(e.target.value)}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="proveedorCiudad">Ciudad proveedor</label>
+                    <input
+                        id="proveedorCiudad"
+                        type="text"
+                        value={proveedorCiudad}
+                        onChange={(e) => setProveedorCiudad(e.target.value)}
+                    />
+                </div>
+            </fieldset>
 
             {error && <p>{error}</p>}
             {mensajeExito && <p>{mensajeExito}</p>}
