@@ -8,7 +8,6 @@
     --text-muted: #94a3b8;
     --accent-cyan: #22b8cf;
     --accent-cyan-hover: #15aabf;
-    --accent-blue: #2563eb;
     --danger-bg: rgba(239, 68, 68, 0.16);
     --danger-text: #f87171;
     --success-bg: rgba(16, 185, 129, 0.16);
@@ -26,7 +25,6 @@ body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* [CONTENEDOR PRINCIPAL] */
 .app-container {
     max-width: 1180px;
     margin: 0 auto;
@@ -40,7 +38,6 @@ body {
     letter-spacing: -0.02em;
 }
 
-/* [PANELES Y TARJETAS] */
 .panel {
     background-color: var(--bg-panel);
     border: 1px solid var(--border-subtle);
@@ -64,7 +61,6 @@ body {
     font-weight: 600;
 }
 
-/* [FORMULARIO EN CUADRÍCULA] */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -84,7 +80,8 @@ body {
     color: var(--text-main);
 }
 
-.field-group input {
+.field-group input,
+.filter-select {
     background-color: var(--bg-input);
     color: var(--text-main);
     border: 1px solid var(--border-subtle);
@@ -93,7 +90,8 @@ body {
     font-size: 0.92rem;
 }
 
-.field-group input:focus {
+.field-group input:focus,
+.filter-select:focus {
     outline: none;
     border-color: var(--accent-cyan);
 }
@@ -118,7 +116,6 @@ body {
     gap: 14px;
 }
 
-/* [BOTONES] */
 .btn-row {
     display: flex;
     flex-wrap: wrap;
@@ -176,7 +173,6 @@ button:disabled {
     font-size: 0.82rem;
 }
 
-/* [BARRA DE CONTROLES SUPERIOR] */
 .controls-bar {
     display: flex;
     flex-wrap: wrap;
@@ -186,7 +182,6 @@ button:disabled {
     margin-bottom: 16px;
 }
 
-/* [TABLA ESTILO CATÁLOGO] */
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -241,7 +236,6 @@ button:disabled {
     color: var(--text-main);
 }
 
-/* [BADGES DE DISPONIBILIDAD] */
 .badge {
     display: inline-block;
     padding: 3px 9px;

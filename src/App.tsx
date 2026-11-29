@@ -22,7 +22,6 @@ export function App() {
     };
 
     return (
-        /* [CAMBIO UI] Contenedor principal oscuro centrado */
         <main className="app-container">
             <h1 className="app-title">MiniStock — Inventario en Firestore</h1>
 

@@ -19,7 +19,6 @@ export function ProductoForm({
     productoEditar,
     onCancelar
 }: ProductoFormProps) {
-
     const [nombre, setNombre] = useState("");
     const [categoria, setCategoria] = useState("");
     const [precio, setPrecio] = useState("");
@@ -133,21 +132,12 @@ export function ProductoForm({
             setGuardando(true);
 
             if (productoEditar) {
-                const productoRef = doc(
-                    db,
-                    "productos",
-                    productoEditar.id
-                );
-
+                const productoRef = doc(db, "productos", productoEditar.id);
                 await updateDoc(productoRef, datosProducto);
-
                 setMensajeExito("Producto actualizado correctamente.");
-
             } else {
                 const productosRef = collection(db, "productos");
-
                 await addDoc(productosRef, datosProducto);
-
                 setMensajeExito("Producto registrado correctamente en Firestore.");
             }
 
@@ -156,25 +146,20 @@ export function ProductoForm({
             if (productoEditar) {
                 onCancelar();
             }
-
-        } catch (error) {
-            console.error("Error al guardar producto:", error);
-
+        } catch (err) {
+            console.error("Error al guardar producto:", err);
             setError(
                 productoEditar
                     ? "Error al actualizar el producto en Firestore."
                     : "Error al registrar el producto en Firestore."
             );
-
         } finally {
             setGuardando(false);
         }
     };
 
     return (
-        /* [CAMBIO UI] Panel oscuro con cuadrícula de campos y botones estilizados */
         <form onSubmit={handleSubmit} className="panel">
-
             <p className="panel-label">Registro y edición</p>
             <h2 className="panel-heading">
                 {productoEditar ? "Editar producto" : "Registrar producto"}
@@ -235,10 +220,7 @@ export function ProductoForm({
 
                 <div className="proveedor-grid">
                     <div className="field-group">
-                        <label htmlFor="proveedorNombre">
-                            Nombre del proveedor
-                        </label>
-
+                        <label htmlFor="proveedorNombre">Nombre del proveedor</label>
                         <input
                             id="proveedorNombre"
                             type="text"
@@ -248,10 +230,7 @@ export function ProductoForm({
                     </div>
 
                     <div className="field-group">
-                        <label htmlFor="proveedorCiudad">
-                            Ciudad del proveedor
-                        </label>
-
+                        <label htmlFor="proveedorCiudad">Ciudad del proveedor</label>
                         <input
                             id="proveedorCiudad"
                             type="text"
@@ -263,10 +242,7 @@ export function ProductoForm({
             </fieldset>
 
             {error && <p className="msg-error">{error}</p>}
-
-            {mensajeExito && (
-                <p className="msg-success">{mensajeExito}</p>
-            )}
+            {mensajeExito && <p className="msg-success">{mensajeExito}</p>}
 
             <div className="btn-row">
                 <button
@@ -292,7 +268,6 @@ export function ProductoForm({
                     </button>
                 )}
             </div>
-
         </form>
     );
 }
